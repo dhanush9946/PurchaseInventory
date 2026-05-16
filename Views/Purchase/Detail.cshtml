@@ -1,0 +1,169 @@
+﻿@model PurchaseApp.Models.Entities.PurchaseMaster
+
+@{
+    ViewData["Title"] = "Purchase Detail";
+}
+
+<h2>Purchase Detail</h2>
+
+<hr />
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <strong>Invoice Number:</strong>
+                @Model.InvoiceNumber
+            </div>
+
+            <div class="col-md-4">
+                <strong>Supplier:</strong>
+                @Model.Supplier?.Name
+            </div>
+
+            <div class="col-md-4">
+                <strong>Invoice Date:</strong>
+                @Model.InvoiceDate.ToShortDateString()
+            </div>
+
+        </div>
+
+        <div class="row mt-3">
+
+            <div class="col-md-4">
+                <strong>Status:</strong>
+
+                <span class="badge bg-success">
+                    @Model.Status
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================= -->
+<!-- DETAIL LINES -->
+<!-- ========================= -->
+
+<table class="table table-bordered">
+
+    <thead class="table-light">
+
+        <tr>
+            <th>Product</th>
+            <th>Lot</th>
+            <th>Expiry</th>
+            <th>Qty</th>
+            <th>Rate</th>
+            <th>Discount</th>
+            <th>Tax %</th>
+            <th>Tax Amount</th>
+            <th>Line Total</th>
+            <th>Net Amount</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var line in Model.PurchaseDetails)
+        {
+            <tr>
+
+                <td>@line.Product?.Name</td>
+
+                <td>@line.LotNumber</td>
+
+                <td>
+                    @line.ExpiryDate.ToShortDateString()
+                </td>
+
+                <td>@line.Quantity</td>
+
+                <td>@line.Rate</td>
+
+                <td>@line.DiscountAmount</td>
+
+                <td>@line.TaxPercentage</td>
+
+                <td>@line.TaxAmount</td>
+
+                <td>@line.LineTotal</td>
+
+                <td>@line.NetAmount</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<!-- ========================= -->
+<!-- TOTALS -->
+<!-- ========================= -->
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+
+        <div class="card">
+            <div class="card-body">
+
+                <h5>Total Amount</h5>
+
+                <h4>
+                    @Model.TotalAmount
+                </h4>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card">
+            <div class="card-body">
+
+                <h5>Total Tax</h5>
+
+                <h4>
+                    @Model.TaxAmount
+                </h4>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card">
+            <div class="card-body">
+
+                <h5>Net Amount</h5>
+
+                <h4>
+                    @Model.NetAmount
+                </h4>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mt-4">
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</div>

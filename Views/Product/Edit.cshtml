@@ -1,0 +1,96 @@
+@model PurchaseApp.Models.DTOs.ProductEditDto
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="mt-3 mb-4">
+    <h2>Edit Product</h2>
+    <hr />
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <!-- Hidden ID field -->
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Code" class="form-label fw-bold"></label>
+                            <input asp-for="Code" class="form-control" />
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="form-label fw-bold"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Category" class="form-label fw-bold"></label>
+                        <input asp-for="Category" class="form-control" />
+                        <span asp-validation-for="Category" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="CostPrice" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="CostPrice" class="form-control" type="number" step="0.01" />
+                            </div>
+                            <span asp-validation-for="CostPrice" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="SellingPrice" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="SellingPrice" class="form-control" type="number" step="0.01" />
+                            </div>
+                            <span asp-validation-for="SellingPrice" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="TaxId" class="form-label fw-bold"></label>
+                        <select asp-for="TaxId" class="form-select" asp-items="ViewBag.Taxes">
+                            <option value="">-- No Tax --</option>
+                        </select>
+                        <span asp-validation-for="TaxId" class="text-danger"></span>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" asp-for="IsLotTracking">
+                                <label class="form-check-label fw-bold" asp-for="IsLotTracking">Enable Lot Tracking</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" asp-for="IsActive">
+                                <label class="form-check-label fw-bold" asp-for="IsActive">Is Active</label>
+                            </div>
+                            <small class="text-muted d-block mt-1">Inactive products cannot be used in new purchases.</small>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

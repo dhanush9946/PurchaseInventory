@@ -1,0 +1,90 @@
+@model PurchaseApp.Models.Entities.SalesMaster
+
+@{
+    ViewData["Title"] = "Sale Detail - " + Model.InvoiceNumber;
+}
+
+<div class="mt-3 mb-4 d-flex justify-content-between align-items-center d-print-none">
+    <h2>Sales Invoice</h2>
+    <div>
+        <button onclick="window.print()" class="btn btn-outline-dark me-2">Print Invoice</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 invoice-print">
+    <div class="card-body p-5">
+        <div class="row mb-5">
+            <div class="col-sm-6">
+                <h3 class="mb-1 fw-bold text-primary">INVOICE</h3>
+                <div class="text-muted">Invoice #: <span class="text-dark fw-bold">@Model.InvoiceNumber</span></div>
+                <div class="text-muted">Date: <span class="text-dark">@Model.InvoiceDate.ToString("MMM dd, yyyy")</span></div>
+            </div>
+            <div class="col-sm-6 text-sm-end">
+                <h4 class="mb-1">Customer</h4>
+                <div class="fw-bold fs-5">@Model.CustomerName</div>
+                <div class="badge bg-success">@Model.Status</div>
+            </div>
+        </div>
+
+        <div class="table-responsive-sm">
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="center">#</th>
+                        <th>Item</th>
+                        <th class="right">Unit Cost</th>
+                        <th class="center">Qty</th>
+                        <th class="right">Total</th>
+                        <th class="right">Tax Amount</th>
+                        <th class="right">Net Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ int i = 1; }
+                    @foreach (var detail in Model.SalesDetails)
+                    {
+                        <tr>
+                            <td class="center">@(i++)</td>
+                            <td class="left fw-bold">@detail.Product.Name</td>
+                            <td class="right">@detail.Rate.ToString("N2")</td>
+                            <td class="center">@detail.Quantity.ToString("N2")</td>
+                            <td class="right">@detail.LineTotal.ToString("N2")</td>
+                            <td class="right">@detail.TaxAmount.ToString("N2") (@detail.TaxPercentage%)</td>
+                            <td class="right fw-bold">@detail.NetAmount.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row justify-content-end mt-4">
+            <div class="col-lg-4 col-sm-5 ms-auto">
+                <table class="table table-clear">
+                    <tbody>
+                        <tr>
+                            <td class="left"><strong>Subtotal</strong></td>
+                            <td class="right text-end">@Model.TotalAmount.ToString("N2")</td>
+                        </tr>
+                        <tr>
+                            <td class="left"><strong>Tax</strong></td>
+                            <td class="right text-end">@Model.TaxAmount.ToString("N2")</td>
+                        </tr>
+                        <tr class="table-primary">
+                            <td class="left"><strong>Total</strong></td>
+                            <td class="right text-end"><strong>@Model.NetAmount.ToString("N2")</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style type="text/css">
+    @@media print {
+        .invoice-print { box-shadow: none !important; border: none !important; }
+        .table-dark { color: #000 !important; background-color: #fff !important; border-bottom: 2px solid #000; }
+        .bg-primary, .bg-success { color: #000 !important; background-color: #fff !important; border: 1px solid #000; }
+    }
+</style>
